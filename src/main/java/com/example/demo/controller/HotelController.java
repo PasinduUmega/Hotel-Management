@@ -1,43 +1,41 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.Hotel;
+import com.example.demo.model.Booking;
+import com.example.demo.model.Customer;
+import com.example.demo.model.Room;
 import com.example.demo.service.HotelService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/hotels")
+@RequestMapping("/api/hotel")
+@RequiredArgsConstructor
 public class HotelController {
 
-    @Autowired
-    private HotelService hotelService;
+    private final HotelService hotelService;
 
-    @PostMapping
-    public ResponseEntity<Hotel> createHotel(@RequestBody Hotel hotel) {
-        Hotel savedHotel = hotelService.saveHotel(hotel);
-        return new ResponseEntity<>(savedHotel, HttpStatus.CREATED);
+
+    @PostMapping("/customer")
+    public Customer addCustomer(@RequestBody Customer customer) {
+        return hotelService.addCustomer(customer);
     }
 
-    @GetMapping
-    public List<Hotel> getAllHotels() {
-        return hotelService.getAllHotels();
+
+    @GetMapping("/rooms")
+    public List<Room> getRooms() {
+        return hotelService.getAllRooms();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Hotel> getHotelById(@PathVariable Long id) {
-        Hotel hotel = hotelService.getHotelById(id);
-        if (hotel == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(hotel);
+
+    @GetMapping("/rooms/available")
+    public List<Room> getAvailableRooms() {
+        return hotelService.getAvailableRooms();
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteHotel(@PathVariable Long id) {
-        hotelService.deleteHotel(id);
-        return ResponseEntity.noContent().build();
+    @PostMapping("/booking")
+    public Booking bookRoom(@RequestBody Booking booking) {
+        return hotelService.bookRoom(booking);
     }
 }

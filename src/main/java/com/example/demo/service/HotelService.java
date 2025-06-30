@@ -1,42 +1,58 @@
 package com.example.demo.service;
 
-import com.example.demo.model.Hotel;
-import com.example.demo.repository.HotelRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.demo.model.Booking;
+import com.example.demo.model.Customer;
+import com.example.demo.model.Room;
+import com.example.demo.repository.BookingRepository;
+import com.example.demo.repository.CustomerRepository;
+import com.example.demo.repository.RoomRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class HotelService {
 
-    @Autowired
-    private HotelRepository hotelRepository;
+    private final CustomerRepository customerRepository;
+    private final RoomRepository roomRepository;
+    private final BookingRepository bookingRepository;
 
-    @PostMapping
-    public Hotel saveHotel(Hotel hotel) {
-        return hotelRepository.save(hotel);
+
+    public Customer addCustomer(Customer customer) {
+        return customerRepository.save(customer);
     }
 
-    @GetMapping
-    public List<Hotel> getAllHotels() {
-        return hotelRepository.findAll();
+
+    public List<Room> getAllRooms() {
+        return roomRepository.findAll();
     }
 
-    @GetMapping("/{id}")
-    public Hotel getHotelById(Long id) {
-        Optional<Hotel> optionalHotel = hotelRepository.findById(id);
-        return optionalHotel.orElse(null); // Or throw a custom exception if preferred
+
+    public List<Room> getAvailableRooms() {
+        return roomRepository.findAll()
+                .stream()
+                .filter(Room::isAvailable)
+                .toList();
     }
 
-    @DeleteMapping("/{id}")
-    public void deleteHotel(Long id) {
 
-        hotelRepository.deleteById(id);
+    public Booking bookRoom(Booking booking) {
+        Room room = booking.getRoom();
+        Optional<Room> optionalRoom = roomRepository.findById(room.getId());
+
+        if (optionalRoom.isPresent() && optionalRoom.get().isAvailable()) {
+            Room roomToUpdate = optionalRoom.get();
+            roomToUpdate.setAvailable(false);
+            roomRepository.save(roomToUpdate);
+            booking.setRoom(roomToUpdate);
+            return bookingRepository.save(booking);
+        } else {
+            throw new IllegalStateException("Room is not available for booking.");
+        }
     }
 }
+
 
