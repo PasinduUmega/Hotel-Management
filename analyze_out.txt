@@ -1,0 +1,33 @@
+﻿Analyzing lib...
+
+  error - screens\order\order_history_screen.dart:87:17 - The method '_StatusBadge' isn't defined for the type '_OrderCard'. Try correcting the name to the name of an existing method, or defining a method named '_StatusBadge'. - undefined_method
+  error - utils\app_theme.dart:51:18 - The argument type 'CardTheme' can't be assigned to the parameter type 'CardThemeData?'.  - argument_type_not_assignable
+warning - models\order_model.dart:2:8 - Unused import: 'cart_item_model.dart'. Try removing the import directive. - unused_import
+warning - models\restaurant_model.dart:1:8 - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive. - unused_import
+warning - screens\home\home_screen.dart:333:25 - The value of the field '_results' isn't used. Try removing the field, or using it. - unused_field
+warning - screens\home\home_screen.dart:337:8 - The value of the field '_isSearching' isn't used. Try removing the field, or using it. - unused_field
+warning - screens\home\home_screen.dart:708:11 - The value of the field '_msg' isn't used. Try removing the field, or using it. - unused_field
+warning - screens\home\home_screen.dart:709:8 - The value of the field '_isSuccess' isn't used. Try removing the field, or using it. - unused_field
+warning - screens\order\order_history_screen.dart:8:8 - Unused import: 'order_tracking_screen.dart'. Try removing the import directive. - unused_import
+warning - screens\order\order_tracking_screen.dart:5:8 - Unused import: '../../utils/constants.dart'. Try removing the import directive. - unused_import
+warning - services\payment_service.dart:3:8 - Unused import: '../models/order_model.dart'. Try removing the import directive. - unused_import
+warning - widgets\restaurant_card.dart:2:8 - Unused import: 'package:provider/provider.dart'. Try removing the import directive. - unused_import
+   info - providers\restaurant_provider.dart:15:8 - The private field _isLoading could be 'final'. Try making the field 'final'. - prefer_final_fields
+   info - screens\cart\checkout_screen.dart:76:5 - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check. - use_build_context_synchronously
+   info - screens\cart\checkout_screen.dart:217:10 - The variable name '_SectionHeader' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style. - non_constant_identifier_names
+   info - screens\cart\checkout_screen.dart:221:10 - The variable name '_Line' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style. - non_constant_identifier_names
+   info - screens\cart\checkout_screen.dart:286:15 - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - screens\cart\checkout_screen.dart:287:15 - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - screens\home\home_screen.dart:196:5 - Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const'. - prefer_const_declarations
+   info - screens\home\home_screen.dart:337:8 - The private field _isSearching could be 'final'. Try making the field 'final'. - prefer_final_fields
+   info - screens\home\home_screen.dart:531:17 - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - screens\home\home_screen.dart:611:9 - An uninitialized field should have an explicit type annotation. Try adding a type annotation. - prefer_typing_uninitialized_variables
+   info - screens\home\home_screen.dart:851:25 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - screens\order\order_success_screen.dart:130:10 - The variable name '_Row' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style. - non_constant_identifier_names
+   info - screens\restaurant\restaurant_detail_screen.dart:64:29 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - screens\restaurant\restaurant_detail_screen.dart:86:33 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - screens\restaurant\restaurant_detail_screen.dart:87:33 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - screens\restaurant\restaurant_detail_screen.dart:88:33 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - services\location_service.dart:17:7 - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+
+29 issues found.
